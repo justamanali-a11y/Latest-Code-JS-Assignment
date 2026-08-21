@@ -170,13 +170,46 @@
 
 /// correct credentials
 
-let username = "admin";
-let password = "12345";
+// let username = (promt("admin"));
+// let password = (promt("12345"));
 
-if(username == "admin"){
-    console.log("login sucessfully");
+// if(username == "admin"){
+//     console.log("login sucessfully");
 
-} else {
+// } else {
 
-    console.log("unsuccessfully login");
-}
+//     console.log("unsuccessfully login");
+// }
+
+const readline = require("readline").createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+
+readline.question("Enter your Salary: ", (salaryInput) => {
+  readline.question("Enter years of experience: ", (expInput) => {
+
+    let salary = Number(salaryInput);
+    let experience = Number(expInput);
+    let bonus = 0;
+
+    if (experience >= 10) {
+      bonus = salary * 0.20;
+    } else if (experience >= 5) {
+      bonus = salary * 0.10;
+    } else if (experience >= 2) {
+      bonus = salary * 0.05;
+    }
+
+    let finalSalary = salary + bonus;
+
+    console.log("Original Salary: Rs " + salary);
+    console.log("Bonus: Rs " + bonus);
+    console.log("Final Salary: Rs " + finalSalary);
+
+    readline.close();
+  });
+});
+
+
+
