@@ -1,0 +1,1 @@
+console.log("Perimeter of Rectangle:", perimeter);
